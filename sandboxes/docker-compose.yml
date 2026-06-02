@@ -1,0 +1,39 @@
+version: "3.9"
+services:
+  app:
+    image: app:latest
+    container_name: sre-app
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=postgres
+      - REDIS_HOST=cache
+    deploy:
+      resources:
+        limits:
+          memory: 512Mi
+          cpus: "2.0"
+        reservations:
+          memory: 128Mi
+          cpus: "0.5"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: sre-db
+    environment:
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=app
+      - POSTGRES_DB=app
+    ports:
+      - "5432:5432"
+
+  cache:
+    image: redis:7-alpine
+    container_name: sre-cache
+    ports:
+      - "6379:6379"

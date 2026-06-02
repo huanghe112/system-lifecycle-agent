@@ -1,0 +1,11 @@
+# System Lifecycle Agent
+python -m venv .venv
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+runs/
+*.jsonl
+.DS_Store
+Thumbs.db
